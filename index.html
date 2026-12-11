@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bài tập viết lại câu – Sentence Transformation</title>
+<meta name="claude:search" content="Bài tập tiếng Anh viết lại câu (sentence transformation) cho học sinh lớp 10. Học sinh điền vào chỗ trống, nộp bài một lượt, xem điểm và lời giải thích cho từng câu. Giao diện giấy ô li màu xanh mực.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ee;--card:#fffefb;--ink:#1d2433;--mute:#5d6678;--line:#d8d4c8;--blue:#1f4aa8;--ok:#1b7a43;--okbg:#e5f4ea;--no:#b3261e;--nobg:#fbe9e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1c212c;--ink:#e8eaf0;--mute:#9aa3b5;--line:#343b4b;--blue:#8fb0ff;--ok:#6fd49a;--okbg:#17301f;--no:#ff9a92;--nobg:#3a1d1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171f;--card:#1c212c;--ink:#e8eaf0;--mute:#9aa3b5;--line:#343b4b;--blue:#8fb0ff;--ok:#6fd49a;--okbg:#17301f;--no:#ff9a92;--nobg:#3a1d1a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.1rem;margin:2em 0 .3em;padding-bottom:.4em;border-bottom:2px solid var(--blue)}
+.sub{color:var(--mute);margin:0 0 1em}
+.q{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:14px 16px;margin:12px 0}
+.q.ok{border-left-color:var(--ok)}.q.no{border-left-color:var(--no)}
+.q .t{margin:0 0 .5em}
+.q b.l{color:var(--blue);margin-right:.4em}
+.kw{font-family:system-ui,sans-serif;font-size:.8rem;border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.row input{flex:1 1 240px;min-width:0;font:inherit;color:var(--blue);background:transparent;border:0;border-bottom:2px dotted var(--mute);padding:2px 4px;outline:none}
+.row input:focus{border-bottom:2px solid var(--blue)}
+.row input:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.row .a,.row .z{white-space:nowrap}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:6px;font-family:system-ui,sans-serif;font-size:.92rem;line-height:1.5}
+.ok .fb{display:block;background:var(--okbg)}.no .fb{display:block;background:var(--nobg)}
+.fb .v{font-weight:700}.ok .v{color:var(--ok)}.no .v{color:var(--no)}
+.fb .ans{font-family:"Source Serif 4",Georgia,serif;font-size:1rem}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));margin:24px -16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:600 1rem system-ui,sans-serif;border-radius:6px;border:2px solid var(--blue);padding:10px 20px;cursor:pointer;background:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button{color:#10151f}}
+:root[data-theme="dark"] button{color:#10151f}
+button.alt{background:transparent;color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#prog{font:.9rem system-ui,sans-serif;color:var(--mute)}
+#res{display:none;background:var(--card);border:2px solid var(--blue);border-radius:8px;padding:16px 18px;margin:16px 0;font-family:system-ui,sans-serif}
+#res .big{font-size:2.2rem;font-weight:700;color:var(--blue);line-height:1.1}
+</style>
+</head>
+<body>
+<main>
+<h1>Sentence Transformation</h1>
+<p class="sub">Complete the second sentence so that it means the same as the first.</p>
+<div class="sub">Họ và tên: <input id="name" style="font:inherit;border:0;border-bottom:1px solid var(--mute);background:transparent;color:var(--ink);width:14em;max-width:100%" aria-label="Họ và tên"></div>
+
+<div id="res" role="status" aria-live="polite"></div>
+<form id="f" onsubmit="return false" novalidate>
+<div id="p14"></div>
+<div id="p15"></div>
+<div class="bar"><button type="button" id="sub">Nộp bài</button><button type="button" class="alt" id="rst" style="display:none">Làm lại</button><span id="prog"></span></div>
+</form>
+</main>
+<script>
+// a = accepted answers (normalized). e = explanation (Vietnamese). show = model answer.
+var P14=[
+{l:"h",pre:"Her parents do not allow her to go out with her friends.<br>Her parents disapprove",post:".",show:"of her going out with her friends",a:["of her going out with her friends","of her going out with friends"],e:"<b>disapprove of + V-ing/danh từ</b> = không tán thành. Sau giới từ <i>of</i>, dùng tính từ sở hữu + V-ing: <i>her going out</i>."},
+{l:"i",pre:"The leaders’ points of view are very similar.<br>There is no",post:".",show:"difference between the leaders’ points of view",a:["difference between the leaders' points of view","difference between the leaders' views","difference in the leaders' points of view"],e:"“Very similar” (rất giống nhau) = “<b>no difference</b>” (không có sự khác biệt): <i>There is no difference between …</i>."},
+{l:"j",pre:"I regret moving to this city.<br>I wish",post:".",show:"I hadn’t moved to this city",a:["i hadn't moved to this city","i had not moved to this city"],e:"<b>wish + quá khứ hoàn thành</b> diễn tả điều tiếc nuối về quá khứ (trái với sự thật đã xảy ra): <i>I wish I hadn’t moved</i>."}
+];
+var P15=[
+{l:"a",kw:"NOT",pre:"John is the most likely candidate to win the vote.",pre2:"",post:"better than John to win the vote.",show:"There is not any candidate",a:["there is not any candidate","there is not a candidate","not one candidate is","not a single candidate is","there is not one candidate"],e:"So sánh nhất → phủ định so sánh hơn: <i>Không có ứng viên nào tốt hơn John</i>. Dùng <b>There is not any candidate</b> (5 từ, có NOT)."},
+{l:"b",kw:"SHOULDN'T",pre:"I would rather you had not been absent from class last week.",pre2:"You",post:"from class last week.",show:"shouldn’t have been absent",a:["shouldn't have been absent"],e:"<b>would rather + S + had + V3</b> (tiếc nuối quá khứ) = <b>S + shouldn’t have + V3</b>: <i>You shouldn’t have been absent</i>."},
+{l:"c",kw:"AVOID",pre:"Sarah wore a mask and sunglasses in order not to be recognized.",pre2:"Sarah wore a mask and sunglasses in order",post:".",show:"to avoid being recognized",a:["to avoid being recognized","to avoid being recognised"],e:"<b>in order not to + V</b> = <b>in order to avoid + V-ing</b>. Câu bị động: <i>avoid being recognized</i>."},
+{l:"d",kw:"DON'T",pre:"The policeman warned them against using that shortcut.",pre2:"The police said, “",post:"”",show:"Don’t use that shortcut",a:["don't use that shortcut","don't use that short cut"],e:"<b>warn sb against V-ing</b> (cảnh báo đừng làm gì) chuyển sang lời nói trực tiếp thành câu mệnh lệnh phủ định: <i>Don’t use that shortcut</i>."},
+{l:"e",kw:"UNDER",pre:"The firm has been run by the new manager.",pre2:"The firm is",post:".",show:"under the new manager’s control",a:["under the new manager's control","under the new manager's management","under the new manager's direction","under the control of new manager"],e:"<b>be run by sb</b> = <b>be under sb’s control/management</b>. Tối đa 5 từ nên dùng <i>under the new manager’s control</i>."},
+{l:"f",kw:"BLAMED",pre:"They have just said I have to take responsibility for the losses.",pre2:"They have",post:".",show:"just blamed me for the losses",a:["just blamed me for the losses","just blamed me for losses","just blamed me for the loss"],e:"<b>blame sb for sth</b> = đổ lỗi cho ai về điều gì. Thì hiện tại hoàn thành: <i>have just blamed me for the losses</i>."},
+{l:"g",kw:"IMPRESSION",pre:"I was made to believe that everything went wrong.",pre2:"I was",post:"everything went wrong.",show:"given the impression that",a:["given the impression that","under the impression that"],e:"<b>be made to believe</b> = <b>be given the impression that</b>. (Cũng có thể dùng <i>under the impression that</i> nhưng nghĩa là “đang có ấn tượng”.)"},
+{l:"h",kw:"RESPONSIBILITY",pre:"You must tell him what to do.",pre2:"You",post:"him what to do.",show:"have the responsibility to tell",a:["have the responsibility to tell","have a responsibility to tell","have the responsibility of telling","have a responsibility of telling","have responsibility to tell","have the responsibility for telling"],e:"<b>must</b> (bắt buộc/trách nhiệm) = <b>have the responsibility to + V</b>: <i>You have the responsibility to tell him …</i>."},
+{l:"i",kw:"FAILED",pre:"Nobody heard her shout for help.",pre2:"She",post:".",show:"failed to attract anyone’s attention",a:["failed to attract anyone's attention","failed to attract anybody's attention","failed to get anyone's attention","failed to get anybody's attention","failed to draw anyone's attention","failed to catch anyone's attention"],e:"<b>fail to + V</b> = không làm được gì. “Không ai nghe thấy tiếng kêu cứu” → <i>failed to attract anyone’s attention</i>."},
+{l:"j",kw:"HAVEN'T",pre:"I last met Dr. Pike when I was at university.",pre2:"I",post:"I was at university.",show:"haven’t met Dr. Pike since",a:["haven't met dr pike since","haven't met dr. pike since","haven't seen dr pike since","haven't seen dr. pike since"],e:"<b>The last time + S + V-ed = S + haven’t/hasn’t + V3 + since …</b>: <i>I haven’t met Dr. Pike since I was at university</i>."}
+];
+var all=[];
+function norm(s){s=(s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/\bhad not\b/g,"hadn't").replace(/\bshould not\b/g,"shouldn't").replace(/\bhave not\b/g,"haven't").replace(/\bdo not\b/g,"don't").replace(/\bis not\b/g,"isn't");
+ s=s.replace(/[.,!?;:“”"]/g,"").replace(/\s+/g," ").trim();return s}
+function build(arr,box,pfx){var h="";arr.forEach(function(q,i){var id=pfx+i;q.id=id;all.push(q);
+ h+='<div class="q" id="q_'+id+'"><p class="t"><b class="l">'+all.length+'.</b>'+q.pre+(q.kw?' <span class="kw">'+q.kw+'</span>':'')+'</p><div class="row">'+(q.pre2?'<span class="a">'+q.pre2+'</span>':'')+'<input type="text" id="in_'+id+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu '+all.length+'"><span class="z">'+q.post+'</span></div><div class="fb" id="fb_'+id+'"></div></div>'});
+ document.getElementById(box).innerHTML=h}
+build(P14,"p14","a");build(P15,"p15","b");
+function count(){var n=0;all.forEach(function(q){if(document.getElementById("in_"+q.id).value.trim())n++});document.getElementById("prog").textContent="Đã làm "+n+"/"+all.length+" câu"}
+document.getElementById("f").addEventListener("input",count);count();
+var done=false;
+document.getElementById("sub").onclick=function(){
+ if(done)return;
+ var empty=all.filter(function(q){return !document.getElementById("in_"+q.id).value.trim()}).length;
+ if(empty&&!document.getElementById("sub").dataset.warn){document.getElementById("prog").textContent="Còn "+empty+" câu chưa làm. Nhấn “Nộp bài” lần nữa để nộp luôn.";document.getElementById("sub").dataset.warn="1";return}
+ done=true;var score=0;
+ all.forEach(function(q){var el=document.getElementById("in_"+q.id),v=norm(el.value),ok=q.a.indexOf(v)>-1;if(ok)score++;
+  el.disabled=true;var box=document.getElementById("q_"+q.id);box.className="q "+(ok?"ok":"no");
+  var wc=(q.kw?(q.kw.split(/\s+/).length):0)+v.split(" ").filter(Boolean).length;
+  document.getElementById("fb_"+q.id).innerHTML='<span class="v">'+(ok?"Đúng":(v?"Chưa đúng":"Chưa làm"))+'</span>'+(ok?"":'<br>Đáp án: <span class="ans">'+q.show+'</span>')+'<br>'+q.e});
+ var r=document.getElementById("res"),nm=document.getElementById("name").value.trim(),pct=Math.round(score/all.length*100);
+ r.style.display="block";r.innerHTML=(nm?'<div>'+nm.replace(/</g,"&lt;")+'</div>':'')+'<div class="big">'+score+'/'+all.length+'</div><div>'+pct+'% câu đúng. '+(pct>=80?"Rất tốt!":pct>=50?"Khá ổn, xem lại các câu sai bên dưới.":"Hãy đọc kỹ giải thích và làm lại.")+'</div><div style="color:var(--mute);font-size:.88rem;margin-top:6px">Lưu ý: một câu có thể có nhiều cách viết đúng; đáp án mẫu chỉ là một cách.</div>';
+ r.scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("sub").style.display="none";document.getElementById("rst").style.display="";document.getElementById("prog").textContent="Đã nộp bài";
+};
+document.getElementById("rst").onclick=function(){location.reload()};
+</script>
+</body>
+</html>
